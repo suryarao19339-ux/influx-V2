@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-radial-grid font-sans text-white antialiased;
+    letter-spacing: 0;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, black, transparent 84%);
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-[min(1160px,calc(100%_-_1.5rem))] sm:w-[min(1160px,calc(100%_-_2rem))];
+  }
+
+  .glass {
+    @apply rounded-lg border border-white/15 bg-white/[0.07] shadow-softGlow backdrop-blur-2xl;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .eyebrow {
+    @apply mb-5 inline-flex items-center gap-2 rounded-full border border-cyanGlow/35 bg-electric/10 px-3 py-2 text-sm font-extrabold text-cyan-100;
+  }
+
+  .heading-xl {
+    @apply font-display text-[clamp(2.65rem,8vw,5.8rem)] font-black leading-[0.94];
+  }
+
+  .heading-lg {
+    @apply font-display text-[clamp(2rem,5vw,3.7rem)] font-black leading-none;
+  }
+
+  .lead {
+    @apply max-w-3xl text-lg leading-8 text-slate-300 md:text-xl;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] px-5 font-extrabold text-white transition hover:-translate-y-0.5 hover:border-cyanGlow/70;
+  }
+
+  .button-primary {
+    @apply border-cyanGlow/60 bg-gradient-to-br from-electric to-blue-700 shadow-glow;
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1.5 hover:border-cyanGlow/55 hover:bg-electric/10;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
